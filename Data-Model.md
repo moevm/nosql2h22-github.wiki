@@ -60,7 +60,9 @@
 
 # Нереляционная модель данных
 ## Графическое представление
-![ModelData](NoSQL.png)
+
+![ModelData](https://github.com/moevm/nosql2h22-github/blob/main/docs/Data%20Model/NoSQL.png)
+
 ## Оценка удельного объема информации, хранимой в модели
 Пусть в базе данных N1 пользователей N2 репозиториев N3 пулреквестов  N4 коммитов и N5 Issue .
 Максимальные размеры полей документов:
@@ -186,7 +188,8 @@ collection.find_commit({"Author_Name":"Pavel", "Changed_files":",Новая па
 
 # Аналог модели данных для SQL СУБД
 ## Графическое представление
-![ModelData](SQL.png)
+
+![ModelData](https://github.com/moevm/nosql2h22-github/blob/main/docs/Data%20Model/SQL.png)
 
 ### User
 - UserName:128 bytes
