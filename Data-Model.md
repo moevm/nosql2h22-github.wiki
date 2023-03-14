@@ -183,7 +183,7 @@ collection.find_commit({"Author_Name":"Pavel", "Changed_files":",Новая па
 
 # Аналог модели данных для SQL СУБД
 ## Графическое представление
-![ModelData](SQL.png)
+![ModelData](https://github.com/moevm/nosql2h22-github/blob/main/docs/Data%20Model/SQL.png)
 
 ### User
 - UserName:128 bytes
