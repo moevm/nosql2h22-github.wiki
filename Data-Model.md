@@ -348,8 +348,8 @@ SELECT *
   WHERE Author_Name = Pavel AND Changed_files="Новая папка (2)/README.md"
   
 ## Пример представления данных в базе данных
-![SampleData](sample_data_1.jpg)
-![SampleData](sample_data_2.jpg)
+![SampleData](https://github.com/moevm/nosql2h22-github/blob/main/docs/Data%20Model/sample_data_1.jpg)
+![SampleData](https://github.com/moevm/nosql2h22-github/blob/main/docs/Data%20Model/sample_data_2.jpg)
 
 ## Сравнение моделей
 В данной модели обнаруженно преимущество нереляционной модели всясвязи с отсутствием накладных данных на таблицы связи, которые покрываются списками в одной сущности.
