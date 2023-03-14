@@ -2,13 +2,12 @@
 # Схема БД и список сущностей
 База данных содержит информацию о репозиториях, коммитах, пуллреквестах и Issue. Ниже приведен список полей.
 ### User
-- UserName
+- Username
 - Password
 - Token
 - Repos
 
 ### Repo
-- Id
 - Name
 - Issues
 - Commits
@@ -21,23 +20,19 @@
 - Author_email
 - Data_and_time
 - Changed_files
+- Message
 
 ### Pull_Request
 - Id
 - Title
 - State
-- Commit_info
+- Commit_into
 - Creator_name
 - Creation_date
 - Creator_login
 - Creator_email
 - Changed_files
-- Comment_body
-- Comment_created_date
-- Comment_author_name
-- Comment_author_login
-- Comment_author_email
-- Merger_name
+- Comments
 - Merger_login
 - Merger_email
 
@@ -52,22 +47,23 @@
 - Creator_login
 - Creator_email
 - Changed_files
-- Comment_date
+- Comments
+
+### Comment
 - Comment_body
+- Comment_created_date
 - Comment_author_name
 - Comment_author_login
 - Comment_author_email
 
 # Нереляционная модель данных
 ## Графическое представление
-
-![ModelData](https://github.com/moevm/nosql2h22-github/blob/main/docs/Data%20Model/NoSQL.png)
-
+![ModelData](NoSQL_new.jpg)
 ## Оценка удельного объема информации, хранимой в модели
 Пусть в базе данных N1 пользователей N2 репозиториев N3 пулреквестов  N4 коммитов и N5 Issue .
 Максимальные размеры полей документов:
 ### User
-- UserName:128 bytes
+- UserName: 128 bytes
 - Password: 128 bytes
 - Token: 93 bytes
 - Repos: 760 bytes
@@ -78,82 +74,81 @@
 
 ### Repo
 - Name: 256 bytes
-- Id: 8 bytes
 - Issues: 760 bytes
-- Commits:760 bytes
-- Pull_Requests:760 bytes
+- Commits: 760 bytes
+- Pull_Requests: 760 bytes
 
 Чистый объём документа Repo:  2536 bytes 
 
-Фактической объём документа Repo: 2544 bytes 
+Фактической объём документа Repo: 2536 bytes 
 
 ### Commit
+- Id: 8 bytes
+- Author_Name :128 bytes
+- Author_login: 128 bytes
+- Author_email: 128 bytes
+- Data_and_time: 20 bytes
+- Changed_files: 760 bytes
+- Message: 408 bytes
 
-- Id:8 bytes
-- Author_Name:128 bytes
-- Author_login:128 bytes
-- Author_email:128 bytes
-- Data_and_time:20 bytes
-- Changed_files:760bytes
+Чистый объём документа commit: 1572  bytes 
 
-Чистый объём документа commit: 1164  bytes 
-
-Фактической объём документа commit: 1172 bytes 
+Фактической объём документа commit: 1580 bytes 
 
 ### Pull_Request
-
-- Id:8 bytes
-- Title:256 bytes
+- Id: 8 bytes
+- Title: 256 bytes
 - State: 100 bytes
-- Commit_info: 100bytes
+- Commit_info: 100 bytes
 - Creator_name: 128 bytes
-- Creation_date:20 bytes
+- Creation_date: 20 bytes
 - Creator_login: 128 bytes
 - Creator_email: 128 bytes
-- Changed_files:760bytes
-- Comment_body:1000 bytes
-- Comment_created_date:20 bytes
-- Comment_author_name:128 bytes
-- Comment_author_login:128 bytes
-- Comment_author_email:128 bytes
-- Merger_name:128 bytes
-- Merger_login:128 bytes
-- Merger_email:128 bytes
+- Changed_files: 760 bytes
+- Comments: 1404 bytes
+- Merger_login: 128 bytes
+- Merger_email: 128 bytes
 
-Чистый объём документа Pull_Request: 3408  bytes 
+Чистый объём документа Pull_Request: 4684  bytes 
 
-Фактической объём документа Pull_Request: 3416 bytes 
+Фактической объём документа Pull_Request: 4692 bytes 
 
 ### Issue
-
-- Id:8 bytes
-- Number:8 bytes
-- Title:256 bytes
-- State:100 bytes
+- Id: 8 bytes
+- Number: 8 bytes
+- Title: 256 bytes
+- State: 100 bytes
 - Task: 1000 bytes
-- Creation_date:20 bytes
-- Creator_name:128 bytes
-- Creator_login:128 bytes
-- Creator_email:128 bytes
-- Changed_files:760 bytes
-- Comment_date:20 bytes
-- Comment_body:1000 bytes
-- Comment_author_name:128 bytes
-- Comment_author_login:128 bytes
-- Comment_author_email:128 bytes
+- Creation_date: 20 bytes
+- Creator_name: 128 bytes
+- Creator_login: 128 bytes
+- Creator_email: 128 bytes
+- Changed_files: 760 bytes
+- Comments: 1404 bytes
 
 Чистый объём документа Issue: 3932  bytes 
 
-Фактической объём документа Issue: 3940 bytes 
+Фактической объём документа Issue: 3940 bytes
+
+### Comment
+- Comment_body: 1000 bytes
+- Comment_created_date: 20 bytes
+- Comment_author_name: 128 bytes
+- Comment_author_login: 128 bytes
+- Comment_author_email: 128 bytes
+
+Чистый объём документа Comment: 1404  bytes 
+
+Фактической объём документа Comment: 1404 bytes 
 
 ## Избыточность модели
-Пусть в базе данных N<sub>1</sub>=5 пользователей N<sub>2</sub>=10 репозиториев N<sub>3</sub>=100 пулреквестов  N<sub>4</sub>=120 коммитов и N<sub>5</sub>=10 Issue
+Пусть в базе данных N<sub>1</sub>=5 пользователей, N<sub>2</sub>=10 репозиториев, N<sub>3</sub>=100 пулреквестов,  N<sub>4</sub>=120 коммитов, N<sub>5</sub>=10 Issue и N<sub>6</sub>=200 комментариев 
 
-V<sub>clear</sub> `=` N<sub>1</sub>`*`1109 `+` N<sub>2</sub>`*`2536 `+` N<sub>3</sub>`*`3408 `+` N<sub>4</sub>`*`1164`+`N<sub>5</sub>`*`3932 `=` 5`*`1109 `+` 10`*`2536 `+` 100`*`3408 `+`120`*`1164 `+` 10`*`3932 `=` 550705 bytes
+V<sub>clear</sub> `=` N<sub>1</sub>`*`1109 `+` N<sub>2</sub>`*`2536 `+` N<sub>3</sub>`*`4684 `+` N<sub>4</sub>`*`1164`+`N<sub>5</sub>`*`3932 `+` N<sub>6</sub>`*`1404`=` 5`*`1109 `+` 10`*`2536 `+` 100`*`4684 `+`120`*`1164 `+` 10`*`3932 `+` 200`*`1404 `=` 959105 bytes
 
-V<sub>real</sub> `=` N<sub>1</sub>`*`1109 `+` N<sub>2</sub>`*`2544 `+` N<sub>3</sub>`*`3416 `+` N<sub>4</sub>`*`1172`+`N<sub>5</sub>`*`3940 `=` 5`*`1109 `+` 10`*`2544 `+` 100`*`3416 `+`120`*`1172 `+` 10`*`3940 `=` 552625 bytes
+V<sub>real</sub> `=` N<sub>1</sub>`*`1109 `+` N<sub>2</sub>`*`2536 `+` N<sub>3</sub>`*`4692 `+` N<sub>4</sub>`*`1172`+`N<sub>5</sub>`*`3940 `+` N<sub>6</sub>`*`1404`=` 5`*`1109 `+` 10`*`2536 `+` 100`*`4692 `+`120`*`1172 `+` 10`*`3940 `+` 200`*`1404 `=` 960945 bytes
 
-Избыточность: V<sub>real</sub> `/` V<sub>clear</sub> `=` 552625/550705 `=` 1,00348644
+Избыточность: V<sub>real</sub> `/` V<sub>clear</sub> `=` 960945/959105 `=` 1,00191846
 
 ## Направление роста модели при увеличении количества объектов каждой сущности
 Размер базы данных растет линейно по каждому параметру.
@@ -188,8 +183,7 @@ collection.find_commit({"Author_Name":"Pavel", "Changed_files":",Новая па
 
 # Аналог модели данных для SQL СУБД
 ## Графическое представление
-
-![ModelData](https://github.com/moevm/nosql2h22-github/blob/main/docs/Data%20Model/SQL.png)
+![ModelData](SQL.png)
 
 ### User
 - UserName:128 bytes
@@ -209,12 +203,12 @@ collection.find_commit({"Author_Name":"Pavel", "Changed_files":",Новая па
 
 ### Commit
 
-- Id:8 bytes
-- Author_Name:128 bytes
-- Author_login:128 bytes
-- Author_email:128 bytes
-- Data_and_time:20 bytes
-- Changed_files:760bytes
+- Id: 8 bytes
+- Author_Name: 128 bytes
+- Author_login: 128 bytes
+- Author_email: 128 bytes
+- Data_and_time: 20 bytes
+- Changed_files: 760bytes
 
 Чистый объём документа commit: 1164  bytes 
 
@@ -226,18 +220,18 @@ collection.find_commit({"Author_Name":"Pavel", "Changed_files":",Новая па
 - Title:256 bytes
 - State: 100 bytes
 - Creator_name: 128 bytes
-- Creation_date:20 bytes
+- Creation_date: 20 bytes
 - Creator_login: 128 bytes
 - Creator_email: 128 bytes
-- Changed_files:760bytes
-- Comment_body:1000 bytes
-- Comment_created_date:20 bytes
-- Comment_author_name:128 bytes
-- Comment_author_login:128 bytes
-- Comment_author_email:128 bytes
-- Merger_name:128 bytes
-- Merger_login:128 bytes
-- Merger_email:128 bytes
+- Changed_files: 760bytes
+- Comment_body: 1000 bytes
+- Comment_created_date: 20 bytes
+- Comment_author_name: 128 bytes
+- Comment_author_login: 128 bytes
+- Comment_author_email: 128 bytes
+- Merger_name: 128 bytes
+- Merger_login: 128 bytes
+- Merger_email: 128 bytes
 
 Чистый объём документа Pull_Request: 3308  bytes 
 
@@ -266,7 +260,7 @@ collection.find_commit({"Author_Name":"Pavel", "Changed_files":",Новая па
 Фактической объём документа Issue: 3940 bytes 
 
 ### IssueOfRepo
-- Id_repo:8 bytes
+- Id_repo: 8 bytes
 - Id(Issue):8 bytes
 
 Чистый объём документа IssueOfRepo: 0  bytes 
@@ -352,6 +346,10 @@ SELECT *
 SELECT *
   FROM commit
   WHERE Author_Name = Pavel AND Changed_files="Новая папка (2)/README.md"
+  
+## Пример представления данных в базе данных
+![SampleData](sample_data_1.jpg)
+![SampleData](sample_data_2.jpg)
 
 ## Сравнение моделей
 В данной модели обнаруженно преимущество нереляционной модели всясвязи с отсутствием накладных данных на таблицы связи, которые покрываются списками в одной сущности.
